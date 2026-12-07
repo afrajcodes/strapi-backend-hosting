@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "departments",
+  "info": {
+    "singularName": "department",
+    "pluralName": "departments",
+    "displayName": "departmentName"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Cardiology": {
+      "type": "string",
+      "required": true
+    },
+    "Neurology": {
+      "type": "string"
+    },
+    "Pediatrics": {
+      "type": "string"
+    },
+    "Orthopedics": {
+      "type": "string"
+    },
+    "ENT": {
+      "type": "string"
+    }
+  }
+}
