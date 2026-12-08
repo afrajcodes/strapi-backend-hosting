@@ -1,4 +1,4 @@
-// CORS: set FRONTEND_URL on Railway to your Vercel URL
+// CORS: allows localhost + all mercy-frontend-react Vercel URLs (main + previews)
 export default ({ env }: { env: any }) => [
   'strapi::logger',
   'strapi::errors',
@@ -6,11 +6,16 @@ export default ({ env }: { env: any }) => [
   {
     name: 'strapi::cors',
     config: {
-      origin: env.array('CORS_ORIGINS', [
-        'http://localhost:3000',
-        'http://localhost:5173',
-        env('FRONTEND_URL', 'https://strapi-practical01-frondend.vercel.app'),
-      ]),
+      origin: (ctx: any) => {
+        const o: string = ctx.request.header.origin || '';
+        const extra: string[] = env.array('CORS_ORIGINS', []);
+        const allowed =
+          o === 'http://localhost:3000' ||
+          o === 'http://localhost:5173' ||
+          extra.includes(o) ||
+          /^https:\/\/mercy-frontend-react[a-z0-9-]*\.vercel\.app$/.test(o);
+        return allowed ? o : '';
+      },
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'],
       headers: ['Content-Type', 'Authorization', 'Origin', 'Accept'],
       keepHeaderOnError: true,
